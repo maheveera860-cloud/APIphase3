@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Java REST Client Frontend</title>
+  <link rel="icon" href="imag/data.png">
+  <style>
+    body {
+      background-color: pink;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 2rem;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .logo {
+      width: 100px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      background-color: #d63384;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+
+    #posts {
+      margin-top: 1rem;
+      text-align: left;
+    }
+
+    .post {
+      border: 1px solid #ccc;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      background-color: #fce4ec;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" alt="Logo" class="logo" />
+    <h1>Posts from Java REST API</h1>
+    <button onclick="fetchPosts()">Load Posts</button>
+    <div id="posts"></div>
+  </div>
+
+  <script>
+    async function fetchPosts() {
+      try {
+        const response = await fetch('http://localhost:8080/posts');
+        if (!response.ok) throw new Error('Network response was not ok');
+        const data = await response.json();
+
+        const postsContainer = document.getElementById('posts');
+        postsContainer.innerHTML = '';
+
+        data.forEach(post => {
+          const postDiv = document.createElement('div');
+          postDiv.className = 'post';
+          postDiv.innerHTML = `<h3>${post.title}</h3><p>${post.body}</p>`;
+          postsContainer.appendChild(postDiv);
+        });
+      } catch (error) {
+        console.error('Error fetching posts:', error);
+        document.getElementById('posts').innerHTML = '<p>Failed to load posts.</p>';
+      }
+    }
+  </script>
+</body>
+</html>

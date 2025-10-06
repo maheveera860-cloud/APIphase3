@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+   
+  <title>REST Client Test Interface</title>
+   <link rel="icon" href="data-icon-url.ico" type="image/x-icon">
+
+ 
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>API Test Panel</h1>
+
+    <button onclick="testGet()">Test GET</button>
+    <button onclick="test404()">Test 404</button>
+    <button onclick="testTimeout()">Test Timeout</button>
+    <button onclick="testUnauthorized()">Test 401</button>
+    <button onclick="testServerError()">Test 500</button>
+
+    <form id="postForm">
+      <h2>Test POST</h2>
+      <input type="text" id="title" placeholder="Title" required />
+      <textarea id="body" placeholder="Body" required></textarea>
+      <button type="submit">Submit POST</button>
+    </form>
+
+    <div class="log" id="log"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
